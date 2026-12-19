@@ -1,0 +1,26 @@
+[
+  {
+    "name": "YOUKU Indonesia",
+    "handle": "@youkuindonesia",
+    "genre": "Dracin",
+    "badge": "YOUKU"
+  },
+  {
+    "name": "WeTV Indonesia",
+    "handle": "@WeTVIndonesia",
+    "genre": "Romansa",
+    "badge": "WeTV"
+  },
+  {
+    "name": "Full Chinese Short Drama Sub Indo",
+    "channel_id": "UCpou71r5JjltQYsP7oJcwKA",
+    "genre": "Dracin",
+    "badge": "FULL"
+  },
+  {
+    "name": "YOUKU English",
+    "channel_id": "UCI70JGG0hJS306Q-hGWfB7Q",
+    "genre": "Fantasi",
+    "badge": "YOUKU"
+  }
+]

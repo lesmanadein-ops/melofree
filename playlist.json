@@ -1,0 +1,90 @@
+[
+  {
+    "id": "yt_phoenix",
+    "title": "Pelayan Kecil, Aku Punya Phoenix",
+    "genre": "Fantasi",
+    "badge": "YT FULL",
+    "year": "2026",
+    "published": "2026-08-11",
+    "poster": "https://i.ytimg.com/vi/Ax_EC1lwtwA/hqdefault.jpg",
+    "synopsis": "Drama China terbaru 2026 full subtitle Indonesia.",
+    "episodes": [{ "title": "Full Movie Sub Indo", "videoUrl": "https://www.youtube.com/watch?v=Ax_EC1lwtwA", "duration": 60, "lines": [] }]
+  },
+  {
+    "id": "yt_sangkar",
+    "title": "Dia dalam Sangkarnya",
+    "genre": "Romansa",
+    "badge": "YT 2026",
+    "year": "2026",
+    "published": "2026-10-15",
+    "poster": "https://i.ytimg.com/vi/blsGoOTHA3g/hqdefault.jpg",
+    "synopsis": "Dracin terbaru 2026 Sub Indo.",
+    "episodes": [{ "title": "Episode Lengkap Sub Indo", "videoUrl": "https://www.youtube.com/watch?v=blsGoOTHA3g", "duration": 60, "lines": [] }]
+  },
+  {
+    "id": "yt_ashes",
+    "title": "Bangkit dari Kehancuran (Ashes to Crown)",
+    "genre": "Balas Dendam",
+    "badge": "YOUKU",
+    "year": "2026",
+    "published": "2026-06-02",
+    "poster": "https://i.ytimg.com/vi/ndKpsw96ZLs/hqdefault.jpg",
+    "synopsis": "Tayangan resmi YOUKU Indonesia dengan subtitle Indonesia.",
+    "episodes": [{ "title": "EP01 Sub Indo", "videoUrl": "https://www.youtube.com/watch?v=ndKpsw96ZLs", "duration": 60, "lines": [] }]
+  },
+  {
+    "id": "yt_blossom",
+    "title": "Bunga dalam Kegelapan (Blossom in Darkness)",
+    "genre": "Fantasi",
+    "badge": "YOUKU",
+    "year": "2026",
+    "published": "2026-11-15",
+    "poster": "https://i.ytimg.com/vi/xRjSiOHBEXg/hqdefault.jpg",
+    "synopsis": "Drama fantasi populer 2026 resmi YOUKU Indonesia.",
+    "episodes": [{ "title": "EP01 Sub Indo", "videoUrl": "https://www.youtube.com/watch?v=xRjSiOHBEXg", "duration": 60, "lines": [] }]
+  },
+  {
+    "id": "yt_fragrance",
+    "title": "Wangi Abadi (The Eternal Fragrance)",
+    "genre": "Fantasi",
+    "badge": "YOUKU",
+    "year": "2026",
+    "published": "2026-06-27",
+    "poster": "https://i.ytimg.com/vi/bCu7O6TmQx4/hqdefault.jpg",
+    "synopsis": "Tayangan resmi YOUKU Indonesia.",
+    "episodes": [{ "title": "EP01 Sub Indo", "videoUrl": "https://www.youtube.com/watch?v=bCu7O6TmQx4", "duration": 60, "lines": [] }]
+  },
+  {
+    "id": "yt_echoes",
+    "title": "Gema Sunyi (Silent Echoes)",
+    "genre": "Aksi",
+    "badge": "YOUKU",
+    "year": "2026",
+    "published": "2026-11-20",
+    "poster": "https://i.ytimg.com/vi/G0GGfaOPPRY/hqdefault.jpg",
+    "synopsis": "Thriller misteri terbaru 2026 resmi YOUKU Indonesia.",
+    "episodes": [{ "title": "EP01 Sub Indo", "videoUrl": "https://www.youtube.com/watch?v=G0GGfaOPPRY", "duration": 60, "lines": [] }]
+  },
+  {
+    "id": "yt_buronan",
+    "title": "Menikahi Buronan",
+    "genre": "Romansa",
+    "badge": "WeTV",
+    "year": "2025",
+    "published": "2025-12-04",
+    "poster": "https://i.ytimg.com/vi/4CuadR9S9jw/hqdefault.jpg",
+    "synopsis": "Mini drama China Sub Indo resmi WeTV.",
+    "episodes": [{ "title": "FULL EP01 Sub Indo", "videoUrl": "https://www.youtube.com/watch?v=4CuadR9S9jw", "duration": 60, "lines": [] }]
+  },
+  {
+    "id": "yt_pengawal",
+    "title": "Pengawal Tak Bernama",
+    "genre": "Aksi",
+    "badge": "WeTV",
+    "year": "2025",
+    "published": "2025-12-08",
+    "poster": "https://i.ytimg.com/vi/ufz-4NBtwjw/hqdefault.jpg",
+    "synopsis": "Mini drama aksi China Sub Indo resmi WeTV.",
+    "episodes": [{ "title": "EP09 Sub Indo", "videoUrl": "https://www.youtube.com/watch?v=ufz-4NBtwjw", "duration": 60, "lines": [] }]
+  }
+]

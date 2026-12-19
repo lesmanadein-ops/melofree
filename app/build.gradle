@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+def vc = project.hasProperty('versionCode') ? project.property('versionCode').toInteger() : 1
+def vn = project.hasProperty('versionName') ? project.property('versionName').toString() : "1.0.${vc}"
+
+android {
+    namespace 'com.melofree.app'
+    compileSdk 34
+
+    defaultConfig {
+        // JANGAN UBAH applicationId agar update APK selalu bisa ditimpa tanpa uninstall!
+        applicationId "com.melofree.app"
+        minSdk 23
+        targetSdk 34
+        versionCode vc
+        versionName vn
+    }
+
+    signingConfigs {
+        release {
+            def ksFile = System.getenv("KEYSTORE_FILE")
+            if (ksFile != null && file(ksFile).exists()) {
+                storeFile file(ksFile)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            applicationIdSuffix ""
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
