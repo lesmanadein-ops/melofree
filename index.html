@@ -1156,7 +1156,7 @@
     <div id="online-cats" class="chips"></div>
     <div class="sec-head">
       <h2 class="sec-title" id="online-heading">Video Populer Online</h2>
-      <span class="sec-meta" id="online-count">Archive.org</span>
+      <span class="sec-meta" id="online-count">Auto-Sync YouTube</span>
     </div>
     <div style="padding:0 16px 12px;display:flex;gap:8px;flex-wrap:wrap;">
       <a class="btn btn-primary btn-sm" style="text-decoration:none;" href="https://www.youtube.com/results?search_query=drama+pendek+china+full+sub+indo+2026" target="_blank" rel="noopener">Cari Dracin 2026 (YouTube)</a>
@@ -1813,16 +1813,13 @@
   let videoFillMode = false;
 
   const ONLINE_CATS = [
-    { label: 'Populer', query: 'mediatype:movies AND format:MPEG4' },
-    { label: 'Serial Lengkap', query: 'mediatype:movies AND format:MPEG4 AND ("complete series" OR "all episodes" OR "full series" OR serial OR "season 1")' },
-    { label: 'Drama', query: 'mediatype:movies AND format:MPEG4 AND subject:drama' },
-    { label: 'Romansa', query: 'mediatype:movies AND format:MPEG4 AND (romance OR romantic)' },
-    { label: 'Aksi', query: 'mediatype:movies AND format:MPEG4 AND (action OR adventure)' },
-    { label: 'Komedi', query: 'mediatype:movies AND format:MPEG4 AND comedy' },
-    { label: 'Animasi', query: 'mediatype:movies AND format:MPEG4 AND (animation OR cartoon OR blender)' },
-    { label: 'Sci-Fi', query: 'mediatype:movies AND format:MPEG4 AND (scifi OR "sci-fi" OR "science fiction")' },
-    { label: 'Film Pendek', query: 'mediatype:movies AND format:MPEG4 AND "short film"' },
-    { label: 'Klasik', query: 'mediatype:movies AND format:MPEG4 AND collection:feature_films' }
+    { label: 'Terbaru 2026', mode: 'feed', genre: 'Semua' },
+    { label: 'Dracin', mode: 'feed', genre: 'Dracin' },
+    { label: 'Romansa', mode: 'feed', genre: 'Romansa' },
+    { label: 'Fantasi', mode: 'feed', genre: 'Fantasi' },
+    { label: 'Aksi', mode: 'feed', genre: 'Aksi' },
+    { label: 'Balas Dendam', mode: 'feed', genre: 'Balas Dendam' },
+    { label: 'Arsip Klasik', mode: 'archive', query: 'mediatype:movies AND format:MPEG4' }
   ];
 
   let onlineState = {
@@ -1952,8 +1949,11 @@
     if (name === 'add') { renderCustomList(); renderSyncUI(); }
     if (name === 'online') {
       renderOnlineCats();
-      if (!onlineState.items.length && !onlineState.loading) {
-        fetchOnlineVideos(false);
+      const cat = ONLINE_CATS[onlineState.catIdx] || ONLINE_CATS[0];
+      if (cat.mode === 'archive') {
+        if (!onlineState.items.length && !onlineState.loading) fetchOnlineVideos(false);
+      } else {
+        renderOnlineUI();
       }
     }
   }
@@ -2161,7 +2161,12 @@
         onlineState.page = 1;
         onlineState.items = [];
         renderOnlineCats();
-        fetchOnlineVideos(false);
+        const cat = ONLINE_CATS[onlineState.catIdx] || ONLINE_CATS[0];
+        if (cat.mode === 'archive') {
+          fetchOnlineVideos(false);
+        } else {
+          renderOnlineUI();
+        }
       });
     });
   }
@@ -2203,16 +2208,62 @@
     const statusEl = document.getElementById('online-status');
     const grid = document.getElementById('online-grid');
     const moreWrap = document.getElementById('online-more-wrap');
+    const cat = ONLINE_CATS[onlineState.catIdx] || ONLINE_CATS[0];
+
+    if (cat.mode !== 'archive') {
+      const q = (onlineState.query || '').trim().toLowerCase();
+      const feed = [...state.syncedDramas, ...TRENDING_YT];
+      const filtered = feed.filter(d => {
+        const okGenre = cat.genre === 'Semua' || (d.genre || '').toLowerCase() === cat.genre.toLowerCase();
+        const okQ = !q ||
+          (d.title || '').toLowerCase().includes(q) ||
+          (d.genre || '').toLowerCase().includes(q) ||
+          (d.badge || '').toLowerCase().includes(q);
+        return okGenre && okQ;
+      });
+      heading.textContent = q ? `Hasil: "${onlineState.query}"` : `Dracin ${cat.label}`;
+      countEl.textContent = filtered.length + ' judul terbaru';
+      moreWrap.style.display = 'none';
+
+      if (!filtered.length) {
+        statusEl.innerHTML = `<div class="empty-box"><h3>Belum ada judul cocok</h3><p>Tekan Sync untuk mengambil update terbaru atau coba kategori "Terbaru 2026".</p></div>`;
+        grid.innerHTML = '';
+        return;
+      }
+
+      statusEl.innerHTML = '';
+      grid.innerHTML = filtered.map(d => `
+        <article class="drama-card" data-feed-id="${escapeHtml(d.id)}">
+          <div class="poster-box" style="aspect-ratio:16/10;">
+            <img src="${escapeHtml(d.poster)}" alt="${escapeHtml(d.title)}" loading="lazy">
+            <span class="poster-badge" style="background:rgba(225,29,72,0.92);border:none;">${escapeHtml(d.badge || 'YT')}</span>
+            <span class="online-year">${escapeHtml(d.year || '2026')}</span>
+          </div>
+          <div class="drama-info">
+            <h3 class="drama-title">${escapeHtml(d.title)}</h3>
+            <div class="drama-meta">
+              <span>${escapeHtml(d.genre || 'Dracin')}</span>
+              <span>Gratis</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-feed-id]').forEach(card => {
+        card.addEventListener('click', () => openDrama(card.dataset.feedId, 0, true));
+      });
+      return;
+    }
 
     heading.textContent = onlineState.query
-      ? `Hasil: "${onlineState.query}"`
-      : `Online: ${ONLINE_CATS[onlineState.catIdx].label}`;
+      ? `Arsip: "${onlineState.query}"`
+      : 'Arsip Film Klasik';
     countEl.textContent = onlineState.total
       ? onlineState.total.toLocaleString('id-ID') + ' judul'
       : 'Archive.org';
 
     if (onlineState.loading && !onlineState.items.length) {
-      statusEl.innerHTML = `<div class="empty-box"><div class="spinner"></div><h3>Memuat video online...</h3><p>Mengambil katalog gratis dari Internet Archive.</p></div>`;
+      statusEl.innerHTML = `<div class="empty-box"><div class="spinner"></div><h3>Memuat arsip klasik...</h3><p>Mengambil katalog gratis dari Internet Archive.</p></div>`;
       grid.innerHTML = '';
       moreWrap.style.display = 'none';
       return;
@@ -2232,7 +2283,7 @@
     }
 
     if (!onlineState.items.length) {
-      statusEl.innerHTML = `<div class="empty-box"><h3>Video tidak ditemukan</h3><p>Coba kata kunci bahasa Inggris atau Indonesia yang lebih singkat.</p></div>`;
+      statusEl.innerHTML = `<div class="empty-box"><h3>Video tidak ditemukan</h3><p>Coba kata kunci lain.</p></div>`;
       grid.innerHTML = '';
       moreWrap.style.display = 'none';
       return;
@@ -2250,7 +2301,7 @@
         <article class="drama-card" data-ia-id="${escapeHtml(id)}">
           <div class="poster-box">
             <img src="${escapeHtml(thumb)}" alt="${escapeHtml(title)}" loading="lazy">
-            <span class="online-badge">ONLINE</span>
+            <span class="online-badge">ARSIP</span>
             ${year ? `<span class="online-year">${escapeHtml(year)}</span>` : ''}
           </div>
           <div class="drama-info">
@@ -3112,10 +3163,15 @@
   const onlineSearchInput = document.getElementById('online-search-input');
   const triggerOnlineSearch = () => {
     onlineState.query = onlineSearchInput.value.trim();
-    onlineState.page = 1;
-    onlineState.items = [];
+    const cat = ONLINE_CATS[onlineState.catIdx] || ONLINE_CATS[0];
     renderOnlineCats();
-    fetchOnlineVideos(false);
+    if (cat.mode === 'archive') {
+      onlineState.page = 1;
+      onlineState.items = [];
+      fetchOnlineVideos(false);
+    } else {
+      renderOnlineUI();
+    }
   };
   document.getElementById('online-search-btn').addEventListener('click', triggerOnlineSearch);
   onlineSearchInput.addEventListener('keydown', e => {
